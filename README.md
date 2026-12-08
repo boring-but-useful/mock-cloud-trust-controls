@@ -80,7 +80,7 @@ make verify
 
 On Debian or Ubuntu, install the distribution's `python3-venv` package first if virtual-environment creation reports that `ensurepip` is unavailable.
 
-`make verify` runs current-date strict validation, checks local Markdown links, regenerates all sample reports using the deterministic `SAMPLE_AS_OF` date, checks the committed reports for drift, and runs the complete test suite.
+`make verify` validates the sample data strictly and regenerates its reports using the fixed `SAMPLE_AS_OF` date. It also checks local Markdown links and report drift and runs the complete test suite. Use `make validate` to check the data as of today.
 
 Individual commands remain available:
 
@@ -123,7 +123,7 @@ Markdown is the default human review document. CSV is a flat, one-row-per-contro
 
 The report generator validates its input before writing and replaces the destination atomically, preserving the previous report if validation or writing fails. All three formats use only the Python standard library beyond the project's existing YAML dependency.
 
-GitHub Actions runs `make verify` for pull requests, pushes to `main`, a weekly UTC schedule, and manual dispatches. The scheduled run surfaces time-dependent exception warnings or failures even when the repository is otherwise quiet. A separate pull-request check rejects newly introduced dependencies with known moderate-or-higher vulnerabilities. Dependabot checks the pinned Python dependency and pinned GitHub Actions weekly.
+GitHub Actions runs `make verify` for pull requests, pushes to `main`, a weekly UTC schedule, and manual dispatches. The scheduled run also validates against the current date. Upcoming exception expirations appear in its run summary, and expired approvals still fail validation. A separate pull-request check rejects newly introduced dependencies with known moderate-or-higher vulnerabilities. Dependabot checks the pinned Python dependency and pinned GitHub Actions weekly.
 
 ## Security And Design
 

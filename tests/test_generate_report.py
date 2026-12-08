@@ -14,6 +14,7 @@ import yaml
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SAMPLE_DATE = date(2026, 9, 18)
 
 
 def copy_project(tmp_path: Path) -> Path:
@@ -34,7 +35,7 @@ def run_generator(
     *arguments: str,
 ) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, "scripts/generate_report.py", *arguments],
+        [sys.executable, "scripts/generate_report.py", "--as-of", SAMPLE_DATE.isoformat(), *arguments],
         cwd=project_root,
         text=True,
         capture_output=True,
@@ -129,7 +130,7 @@ class GenerateReportTests(unittest.TestCase):
             project_copy = copy_project(Path(tmp_dir))
             exceptions_path = project_copy / "examples" / "mock_exceptions.yaml"
             exceptions = yaml.safe_load(exceptions_path.read_text(encoding="utf-8"))
-            expires_on = date.today() + timedelta(days=10)
+            expires_on = SAMPLE_DATE + timedelta(days=10)
             exceptions["exceptions"][0]["expires_on"] = expires_on.isoformat()
             exceptions_path.write_text(
                 yaml.safe_dump(exceptions, sort_keys=False),
