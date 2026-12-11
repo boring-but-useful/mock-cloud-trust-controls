@@ -38,3 +38,9 @@ jobs:
 
       - name: Verify project
         run: make verify
+
+      - name: Check exception status as of today
+        if: github.event_name == 'schedule'
+        # Keep upcoming expirations visible while failing on expired approvals.
+        shell: bash
+        run: make validate | tee -a "$GITHUB_STEP_SUMMARY"

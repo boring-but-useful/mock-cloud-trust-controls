@@ -12,6 +12,7 @@ import yaml
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SAMPLE_DATE = date(2026, 9, 18)
 
 
 def copy_project(tmp_path: Path) -> Path:
@@ -32,7 +33,7 @@ def run_validator(
     *arguments: str,
 ) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, "scripts/validate_controls.py", *arguments],
+        [sys.executable, "scripts/validate_controls.py", "--as-of", SAMPLE_DATE.isoformat(), *arguments],
         cwd=project_root,
         text=True,
         capture_output=True,
@@ -209,7 +210,7 @@ class ValidateControlsTests(unittest.TestCase):
             project_copy = copy_project(Path(tmp_dir))
             exceptions_path = project_copy / "examples" / "mock_exceptions.yaml"
             exceptions = load_yaml(exceptions_path)
-            expires_on = date.today() + timedelta(days=10)
+            expires_on = SAMPLE_DATE + timedelta(days=10)
             exceptions["exceptions"][0]["expires_on"] = expires_on.isoformat()
             exceptions["exceptions"][0]["status"] = "approved"
             write_yaml(exceptions_path, exceptions)
@@ -233,7 +234,7 @@ class ValidateControlsTests(unittest.TestCase):
                         project_copy / "examples" / "mock_exceptions.yaml"
                     )
                     exceptions = load_yaml(exceptions_path)
-                    expires_on = date.today() + timedelta(days=days_remaining)
+                    expires_on = SAMPLE_DATE + timedelta(days=days_remaining)
                     exceptions["exceptions"][0]["expires_on"] = (
                         expires_on.isoformat()
                     )

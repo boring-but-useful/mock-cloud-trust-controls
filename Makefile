@@ -25,7 +25,7 @@ test:
 	$(PYTHON) -m unittest discover -s tests -v
 
 verify:
-	$(PYTHON) scripts/validate_controls.py --strict-warnings
+	$(PYTHON) scripts/validate_controls.py --as-of $(SAMPLE_AS_OF) --strict-warnings
 	$(PYTHON) scripts/check_markdown_links.py
 	$(PYTHON) scripts/generate_report.py --as-of $(SAMPLE_AS_OF) --strict-warnings
 	$(PYTHON) scripts/generate_report.py --as-of $(SAMPLE_AS_OF) --format csv --strict-warnings
